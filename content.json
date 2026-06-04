@@ -14,5 +14,131 @@
     "關心他人",
     "負責任"
   ],
-  "has_profile_photo": true
+  "has_profile_photo": true,
+
+  "education": [
+    {"period": "2021 – 至今", "school": "輔仁大學", "dept": "統計資訊學系", "note": "大一時為數學系資訊數學組，後轉系"},
+    {"period": "2018 – 2021", "school": "台中女中", "dept": "普通科", "note": ""}
+  ],
+
+  "activities": [
+    {
+      "period": "2023（大三下）",
+      "org": "服務性社團",
+      "items": ["全國服務性社團評鑑 佳作", "全國服務性社團評鑑 網路人氣獎", "全國服務性社團評鑑 社團海報優選", "服務性社團傳承營 攝影組"]
+    },
+    {
+      "period": "2022（大三）",
+      "org": "服務性社團",
+      "items": ["社群每日限動內容企劃與執行", "社團粉絲專頁影音內容製作"]
+    }
+  ],
+
+  "awards": [
+    {"icon": "🥈", "title": "全國服務性社團評鑑 佳作", "subtitle": "2023 全國性競賽"},
+    {"icon": "❤️", "title": "全國服務性社團評鑑 網路人氣獎", "subtitle": "2023 全國性競賽"},
+    {"icon": "🎨", "title": "全國服務性社團評鑑 社團海報優選", "subtitle": "2023 平面設計"}
+  ],
+
+  "works_social": [
+    {
+      "year": "2023",
+      "title": "全國性社團評鑑｜人氣獎 社群每日限動經營",
+      "description": "規劃每日社團攝影類內容、剪輯短影音、設計動態限時動態。\n內容包含「與小朋友互動」「社員日常」等主題，透過視覺化內容吸引大眾投票支持。\n\n獲得**全國服務性社團評鑑 網路人氣獎**。",
+      "image": "works_social.png",
+      "tags": ["Instagram", "限時動態", "社群企劃", "影片剪輯", "視覺設計"]
+    }
+  ],
+
+  "works_design": [
+    {
+      "year": "2023",
+      "title": "全國性社團評鑑｜海報優選",
+      "subtitle": "負責製作社團對外宣傳海報",
+      "description": "獨立設計社團宣傳海報，視覺風格符合社團定位，同步製作社群粉絲專頁宣傳圖卡。\n獲得**全國服務性社團評鑑 社團海報優選**。",
+      "image": "works_design1.png",
+      "tags": ["Canva", "海報設計", "視覺排版", "品牌視覺"]
+    },
+    {
+      "year": "2023",
+      "title": "全國性社團評鑑｜主講人比賽簡報",
+      "subtitle": "負責製作全國評鑑比賽簡報",
+      "description": "在短短 5 分鐘內，以視覺化簡報帶出社團的活動內容與理念。\n整合文字、圖片、數據，讓評審快速理解社團價值，最終協助社團獲得佳作。",
+      "image": "works_design2.png",
+      "tags": ["PowerPoint", "Canva", "視覺化敘事", "簡報設計"]
+    },
+    {
+      "year": "2024",
+      "title": "通識課｜繪本與劇場 繪本圖畫負責人",
+      "subtitle": "期末報告繪本製作",
+      "description": "期末報告需要發想繪本劇情，除了需要演出以外，也要親自製作一本繪本。",
+      "image": "",
+      "tags": ["繪本設計", "插畫", "手繪", "創意發想"]
+    }
+  ],
+
+  "works_video": [
+    {
+      "year": "2023",
+      "title": "社團傳承營｜攝影組 & 影音組",
+      "description": "社團傳承營活動全程拍攝與記錄，剪輯活動集錦影片、製作社員祝福影片。\n風格：溫暖紀錄風，捕捉社員互動的真實瞬間。",
+      "image": "works_video.png",
+      "tags": ["影片剪輯", "活動紀錄", "社群影音", "拍攝剪接"]
+    },
+    {
+      "year": "2024",
+      "title": "策劃萬聖節活動 & 紀錄",
+      "description": "適逢萬聖節，邀請同事一起舉辦萬聖趴，並紀錄大家的精心打扮 🩷\n自主策劃 → 執行 → 拍攝 → 剪輯。",
+      "image": "",
+      "tags": ["活動策劃", "影片剪輯", "日常紀錄"]
+    }
+  ],
+
+  "tech_projects": [
+    {
+      "year": "2025",
+      "title": "凱絲旅遊小資女 – 自動化 Threads 發文系統",
+      "description": "以自媒體旅遊帳號為基礎，開發自動抓取機票資訊、用 Claude AI 生成情感化文案，並自動發佈到 Threads 的完整 pipeline。",
+      "pipeline": ["抓取機票資料", "Claude 生成文案", "自動發 Threads 貼文", "自動回覆聯盟連結", "排程定時執行"],
+      "tags": ["Python", "Claude API", "Threads API", "OAuth 2.0", "async/await", "排程自動化"]
+    },
+    {
+      "year": "2025",
+      "title": "個人作品集 Streamlit 網站",
+      "description": "你現在看到的這個網站，就是用 Python + Streamlit 寫的！\n用 Streamlit 建立多頁面應用，自訂 CSS 複刻 Canva 暖色設計，部署到 Streamlit Cloud 連結 GitHub 自動更新。",
+      "pipeline": [],
+      "tags": ["Python", "Streamlit", "CSS", "GitHub", "Streamlit Cloud"]
+    }
+  ],
+
+  "learning": [
+    {"icon": "🐍", "title": "Python", "desc": "爬蟲、API 串接、自動化腳本，持續累積實作經驗"},
+    {"icon": "🤖", "title": "AI 工具應用", "desc": "Claude API、Prompt Engineering，把 AI 整合進實際專案"},
+    {"icon": "📊", "title": "數據分析", "desc": "統計背景 + Python pandas / matplotlib，目標數據視覺化"},
+    {"icon": "🌐", "title": "Web 開發", "desc": "Streamlit → 未來目標 Next.js + TypeScript"}
+  ],
+
+  "experience": [
+    {
+      "period": "2022/04",
+      "company": "雙美牙醫",
+      "title": "牙醫助理",
+      "desc": "協助診所日常行政流程，負責病患接待、診間協助與行政事務，培養了細心負責的工作態度與團隊合作能力。",
+      "tags": ["行政", "客服", "團隊合作"]
+    },
+    {
+      "period": "2021/05",
+      "company": "Nuttea",
+      "title": "吧檯人員",
+      "desc": "在飲料店擔任吧檯，負責飲品製作、現場服務與訂單處理，高峰時段需快速準確完成多筆訂單。",
+      "tags": ["服務業", "效率", "多工處理"]
+    },
+    {
+      "period": "2020/12",
+      "company": "補習班",
+      "title": "助教",
+      "desc": "協助課堂教學、批改作業、輔導學生學習，培養了耐心溝通與教學講解能力。",
+      "tags": ["教學", "溝通", "輔導"]
+    }
+  ]
 }
