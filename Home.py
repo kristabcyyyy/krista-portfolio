@@ -1,8 +1,10 @@
 import streamlit as st
-from utils import apply_theme
+from utils import apply_theme, load_content, show_avatar
+
+c = load_content()
 
 st.set_page_config(
-    page_title="蔡佩妤 Krista | 個人作品集",
+    page_title=f"{c['name']} | 個人作品集",
     page_icon="✨",
     layout="wide",
     initial_sidebar_state="expanded",
@@ -14,41 +16,22 @@ apply_theme()
 col_avatar, col_intro = st.columns([1, 2.5], gap="large")
 
 with col_avatar:
-    st.markdown(
-        '<div class="hero-avatar">K</div>',
-        unsafe_allow_html=True,
-    )
+    show_avatar(180)
 
 with col_intro:
-    st.markdown("# 蔡佩妤 Krista")
+    st.markdown(f"# {c['name']}")
     st.markdown(
-        '<p style="font-size:1.2rem;color:#A0522D;margin-top:-12px">'
-        '活動企劃 × 內容創作 × 技術轉型中'
-        '</p>',
+        f'<p style="font-size:1.2rem;color:#A0522D;margin-top:-12px">{c["tagline"]}</p>',
         unsafe_allow_html=True,
     )
-    st.markdown("""
-👋 嗨！我是來自台中的 Krista，就讀**輔仁大學統計資訊學系**。
+    st.markdown(c["bio_short"])
 
-有豐富的**社群經營、活動企劃、影音剪輯**實戰經驗，
-目前積極往 **數據分析 × AI 工具開發** 方向轉型中。
-
-這裡記錄了我的學習軌跡、企劃作品以及技術專案 👇
-    """)
-
-    c1, c2 = st.columns(2)
-    with c1:
-        st.link_button(
-            "📸 Instagram @krista_cyy",
-            "https://www.instagram.com/krista_cyy/",
-            use_container_width=True,
-        )
-    with c2:
-        st.link_button(
-            "📧 peiyu0011@gmail.com",
-            "mailto:peiyu0011@gmail.com",
-            use_container_width=True,
-        )
+    col_a, col_b = st.columns(2)
+    with col_a:
+        ig_handle = c["instagram"].rstrip("/").split("/")[-1]
+        st.link_button(f"📸 Instagram @{ig_handle}", c["instagram"], use_container_width=True)
+    with col_b:
+        st.link_button(f"📧 {c['email']}", f"mailto:{c['email']}", use_container_width=True)
 
 st.divider()
 
@@ -73,7 +56,7 @@ st.divider()
 
 # ── Navigation cards ──────────────────────────────────────────────────────────
 st.markdown("## 作品集導覽")
-st.caption("使用左側選單或點擊下方分類瀏覽")
+st.caption("使用左側選單瀏覽各分頁")
 
 sections = [
     ("👩", "個人簡介", "背景、個性、技能"),

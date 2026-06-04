@@ -1,4 +1,34 @@
 import streamlit as st
+import json
+from pathlib import Path
+
+_ROOT = Path(__file__).parent
+CONTENT_FILE = _ROOT / "content.json"
+PROFILE_PHOTO = _ROOT / "assets" / "profile.jpg"
+
+
+def load_content() -> dict:
+    with open(CONTENT_FILE, encoding="utf-8") as f:
+        return json.load(f)
+
+
+def save_content(data: dict):
+    with open(CONTENT_FILE, "w", encoding="utf-8") as f:
+        json.dump(data, f, ensure_ascii=False, indent=2)
+
+
+def show_avatar(size: int = 180):
+    """顯示大頭照；若尚未上傳則顯示文字 K 圓圈。"""
+    c = load_content()
+    if c.get("has_profile_photo") and PROFILE_PHOTO.exists():
+        st.image(str(PROFILE_PHOTO), width=size)
+    else:
+        font = int(size * 0.4)
+        st.markdown(
+            f'<div class="hero-avatar" style="width:{size}px;height:{size}px;font-size:{font}px">K</div>',
+            unsafe_allow_html=True,
+        )
+
 
 CSS = """
 <style>
