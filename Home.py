@@ -12,6 +12,31 @@ st.set_page_config(
 
 apply_theme()
 
+# 導覽按鈕 CSS
+st.markdown("""
+<style>
+div[data-testid="stButton"] > button {
+    background: rgba(255,255,255,0.65);
+    border-radius: 14px;
+    padding: 18px 12px;
+    box-shadow: 0 2px 10px rgba(122,59,30,0.08);
+    border: 1px solid #E0D5C5;
+    color: #7A3B1E;
+    font-weight: 600;
+    width: 100%;
+    height: 120px;
+    white-space: pre-wrap;
+    font-size: 0.95rem;
+    transition: box-shadow 0.2s, border-color 0.2s;
+}
+div[data-testid="stButton"] > button:hover {
+    box-shadow: 0 4px 18px rgba(122,59,30,0.18);
+    border-color: #C09A5B;
+    background: rgba(255,255,255,0.9);
+}
+</style>
+""", unsafe_allow_html=True)
+
 # ── Hero ──────────────────────────────────────────────────────────────────────
 col_avatar, col_intro = st.columns([1, 2.5], gap="large")
 
@@ -54,31 +79,22 @@ for col, num, label in [
 
 st.divider()
 
-# ── Navigation cards ──────────────────────────────────────────────────────────
+# ── Navigation cards（可點擊按鈕） ────────────────────────────────────────────
 st.markdown("## 作品集導覽")
-st.caption("使用左側選單瀏覽各分頁")
 
 sections = [
-    ("👩", "個人簡介", "背景、個性、技能"),
-    ("🎓", "學歷與活動", "求學歷程與社團成就"),
-    ("📱", "社群經營", "全國評鑑人氣獎企劃"),
-    ("🎨", "平面設計", "海報、簡報、背板"),
-    ("🎬", "影音剪輯", "活動紀錄與日常短片"),
-    ("🛠️", "技術作品", "Python・AI・自動化"),
-    ("💼", "工作經歷", "兼職實戰經驗"),
+    ("👩", "個人簡介",   "背景、個性、技能",       "pages/1_個人簡介.py"),
+    ("🎓", "學歷與活動", "求學歷程與社團成就",     "pages/2_學歷與活動.py"),
+    ("🎓", "大學時期作品","社群・平面・影音",       "pages/3_大學時期作品.py"),
+    ("🛠️", "技術作品",  "Python・AI・自動化",     "pages/6_技術作品.py"),
+    ("💼", "工作經歷",   "兼職實戰經驗",           "pages/7_工作經歷.py"),
 ]
 
-row1 = st.columns(4)
-row2 = st.columns(3)
+row1 = st.columns(3)
+row2 = st.columns(2)
 
-for i, (icon, title, desc) in enumerate(sections):
-    target_col = row1[i] if i < 4 else row2[i - 4]
+for i, (icon, title, desc, page_path) in enumerate(sections):
+    target_col = row1[i] if i < 3 else row2[i - 3]
     with target_col:
-        st.markdown(
-            f'<div class="nav-card">'
-            f'<div style="font-size:2rem">{icon}</div>'
-            f'<div style="font-weight:700;color:#7A3B1E;margin-top:6px">{title}</div>'
-            f'<div style="font-size:0.8rem;color:#888;margin-top:4px">{desc}</div>'
-            f'</div>',
-            unsafe_allow_html=True,
-        )
+        if st.button(f"{icon}\n\n{title}\n{desc}", key=f"nav_{i}", use_container_width=True):
+            st.switch_page(page_path)

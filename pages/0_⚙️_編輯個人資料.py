@@ -294,18 +294,39 @@ with t4:
 # ════════════════════════════════════════════════════════════════════════════
 with t5:
     experience = c.get("experience", [])
+
+    # ── 刪除按鈕（form 外）──
+    for i, job in enumerate(experience):
+        col_label, col_del = st.columns([5, 1])
+        col_label.markdown(f"**工作 {i+1}：{job.get('company','')} — {job.get('title','')}**")
+        if col_del.button("🗑️ 刪除", key=f"del_exp_{i}"):
+            experience.pop(i)
+            c["experience"] = experience
+            save_content(c)
+            st.rerun()
+
+    # ── 新增按鈕 ──
+    if st.button("➕ 新增工作經歷", type="secondary"):
+        experience.append({"period": "", "company": "", "title": "", "desc": "", "tags": []})
+        c["experience"] = experience
+        save_content(c)
+        st.rerun()
+
+    st.divider()
+
+    # ── 編輯表單 ──
     with st.form("f_exp"):
         for i, job in enumerate(experience):
             st.markdown(f"**工作 {i+1}**")
-            col1,col2,col3 = st.columns([1,1.5,1.5])
-            experience[i]["period"]  = col1.text_input("期間",   value=job["period"],  key=f"exp_p{i}")
-            experience[i]["company"] = col2.text_input("公司",   value=job["company"], key=f"exp_c{i}")
-            experience[i]["title"]   = col3.text_input("職稱",   value=job["title"],   key=f"exp_ti{i}")
-            experience[i]["desc"]    = st.text_area("工作內容", value=job.get("desc",""), key=f"exp_d{i}", height=100)
-            tags_str = st.text_input("標籤（逗號分隔）", value=",".join(job.get("tags",[])), key=f"exp_tg{i}")
+            col1, col2, col3 = st.columns([1, 1.5, 1.5])
+            experience[i]["period"]  = col1.text_input("期間",   value=job["period"],          key=f"exp_p{i}")
+            experience[i]["company"] = col2.text_input("公司",   value=job["company"],         key=f"exp_c{i}")
+            experience[i]["title"]   = col3.text_input("職稱",   value=job["title"],           key=f"exp_ti{i}")
+            experience[i]["desc"]    = st.text_area("工作內容",  value=job.get("desc",""),     key=f"exp_d{i}", height=100)
+            tags_str = st.text_input("標籤（逗號分隔）",         value=",".join(job.get("tags",[])), key=f"exp_tg{i}")
             experience[i]["tags"] = [t.strip() for t in tags_str.split(",") if t.strip()]
             st.markdown("---")
-        if st.form_submit_button("💾 儲存工作經歷", use_container_width=True):
+        if st.form_submit_button("💾 儲存所有工作經歷", use_container_width=True):
             c["experience"] = experience; save_content(c); st.success("✅ 已儲存！"); st.rerun()
 
 st.divider()
